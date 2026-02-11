@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:tem="http://tempuri.org/" xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+  <xs:import namespace="http://schemas.xmlsoap.org/soap/envelope/" schemaLocation="schema.xsd"/>
+  <xs:element name="Add">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="tem:intA"/>
+        <xs:element ref="tem:intB"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="intA" type="xs:integer"/>
+  <xs:element name="intB" type="xs:integer"/>
+</xs:schema>

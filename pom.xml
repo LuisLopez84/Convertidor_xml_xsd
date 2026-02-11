@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.xmlxsd</groupId>
+    <artifactId>Convertidor_xml_xsd</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <trang.version>20220510</trang.version>
+    </properties>
+
+    <build>
+        <plugins>
+            <!-- Copia el jar de Trang al directorio target/tools -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>copy-trang</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                        <configuration>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>com.thaiopensource</groupId>
+                                    <artifactId>trang</artifactId>
+                                    <version>${trang.version}</version>
+                                    <type>jar</type>
+                                    <overWrite>true</overWrite>
+                                    <outputDirectory>${project.build.directory}/tools</outputDirectory>
+                                    <destFileName>trang.jar</destFileName>
+                                </artifactItem>
+                            </artifactItems>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Ejecuta Trang para convertir XML -> XSD -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.1</version>
+                <executions>
+                    <execution>
+                        <id>generate-xsd</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>com.thaiopensource.relaxng.translate.Driver</mainClass>
+                            <arguments>
+                                <argument>${project.basedir}/src/main/resources/soap.xml</argument>
+                                <argument>${project.basedir}/src/main/resources/schema.xsd</argument>
+                            </arguments>
+                            <includePluginDependencies>true</includePluginDependencies>
+                            <executableDependency>
+                                <groupId>com.thaiopensource</groupId>
+                                <artifactId>trang</artifactId>
+                            </executableDependency>
+                        </configuration>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>com.thaiopensource</groupId>
+                        <artifactId>trang</artifactId>
+                        <version>20220510</version>
+                        <scope>system</scope>
+                        <systemPath>${project.basedir}/trang.jar</systemPath>
+                    </dependency>
+                </dependencies>
+            </plugin>
+        </plugins>
+    </build>
+</project>
